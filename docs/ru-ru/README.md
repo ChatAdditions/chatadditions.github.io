@@ -17,9 +17,6 @@
     <a href="https://www.amxmodx.org/downloads-new.php">
     <img src="https://img.shields.io/badge/AMXModX-%3E%3D1.9.0-blue?style=flat-square"
          alt="AMXModX dependency">
-    <a href="https://t.me/ChatAdditions_group">
-    <img src="https://img.shields.io/badge/discussions-в%20Telegram%20группе-informational?style=flat-square&logo=googlechat"
-         alt="Telegram">
 </p>
 
 ---
@@ -81,9 +78,6 @@ Got **something interesting** you'd like to **share**? Learn about [contributing
 Свяжитесь со мной в одном из следующих мест:
 - Github issues;
 - Github discussions;
-- [Telegram](https://t.me/ShorokhovSergey);
-- [Telegram группа](https://t.me/ChatAdditions_group);
-- E-Mail;
 
 ## Лицензия
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
