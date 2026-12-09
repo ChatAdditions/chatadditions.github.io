@@ -11,3 +11,5 @@ Use these guides to solve a specific administration problem. Each starts from a 
 - [Configure logging](/configuration/core/)
 - [Choose, configure, or move storage](/configuration/storage/)
 - [Diagnose storage problems](/guides/diagnose-gag-storage/)
+
+- [Tune AntiFlood for text chat](/guides/tune-antiflood/)
