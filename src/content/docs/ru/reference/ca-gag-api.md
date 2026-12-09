@@ -7,7 +7,7 @@ description: Выдача, проверка и снятие гагов из др
 
 ## Нативы
 
-```pawn
+```cpp
 native bool: ca_set_user_gag(const index, const reason[], const minutes, const gag_flags_s: flags)
 native bool: ca_get_user_gag(const index, reason[], &minutes, &gag_flags_s: flags)
 native bool: ca_has_user_gag(const index)
@@ -25,7 +25,7 @@ native bool: ca_remove_user_gag(const target, admin = 0)
 
 ## Форварды
 
-```pawn
+```cpp
 forward CA_gag_setted(const target, name[], authID[], IP[],
     adminName[], adminAuthID[], adminIP[], reason[], time, gag_flags_s: flags, expireAt)
 forward CA_gag_removed(const target, reason[], minutes, gag_flags_s: flags)

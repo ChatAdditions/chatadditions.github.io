@@ -7,7 +7,7 @@ description: Нативы и форварды ядра для журнала, т
 
 ## Нативы
 
-```pawn
+```cpp
 native bool: CA_Log(logLevel_s: level, const message[], any:...)
 native bool: CA_PlayerHasBlockedPlayer(const receiver, const sender)
 ```
@@ -19,7 +19,7 @@ native bool: CA_PlayerHasBlockedPlayer(const receiver, const sender)
 
 ## Форварды
 
-```pawn
+```cpp
 forward CA_Client_Say(index, const bool: isTeamMessage, const message[])
 forward CA_Client_Voice(const listener, const sender)
 forward CA_Client_ChangeName(const id, const newName[])
