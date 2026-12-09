@@ -1,13 +1,22 @@
 :root {
-  --sl-color-accent-low: #2f1e46;
-  --sl-color-accent: #a446eb;
-  --sl-color-accent-high: #f0caff;
+  --sl-color-accent-low: #203325;
+  --sl-color-accent: #529451;
+  --sl-color-accent-high: #c1e9b5;
+  --sl-color-black: #101914;
+  --sl-color-gray-6: #19241d;
+  --sl-color-gray-5: #303e35;
+  --sl-color-gray-4: #829288;
 }
 :root[data-theme='light'] {
-  --sl-color-accent-low: #f0e2ff;
-  --sl-color-accent: #7434a7;
-  --sl-color-accent-high: #4a226b;
+  --sl-color-accent-low: #e2f2df;
+  --sl-color-accent: #2e6332;
+  --sl-color-accent-high: #234c2b;
+  --sl-color-black: #fafcf9;
+  --sl-color-gray-6: #edf4ed;
+  --sl-color-gray-5: #c7d7ca;
+  --sl-color-gray-4: #526357;
 }
+.site-title img { object-fit: contain; }
 .hero { padding-block: clamp(2.4rem, 8vw, 6rem); }
 .hero h1 { letter-spacing: -.05em; }
 .hero img { max-inline-size: 15rem; }
