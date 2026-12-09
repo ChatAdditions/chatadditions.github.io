@@ -9,11 +9,13 @@ description: Управляйте ограничениями чата, шабл�
 
 Формат ручной команды: `amx_gag [nickname | STEAM_ID | userID | IP] <reason> <time> <flags>`. Для `amx_gag` время указывается в **минутах**. Флаги: `a` — общий текстовый чат, `b` — командный текстовый чат, `c` — голосовой чат.
 
+При стандартном `ca_gag_common_chat_block "1"` флаг `a` блокирует **оба** текстовых чата. Чтобы `a` относился только к общему чату, а `b` — к командному, задайте `ca_gag_common_chat_block "0"`. [Конфиг проекта](https://github.com/ChatAdditions/ChatAdditions_AMXX/blob/3fbafda4780530a1ea846aa338de909d976d3d1d/cstrike/addons/amxmodx/configs/plugins/ChatAdditions/CA_Gag.cfg#L74-L79).
+
 ```text
 amx_gag "Player" "Флуд" "60" "ac"
 ```
 
-Пример ограничивает общий и голосовой чат на час.
+Пример ограничивает голос на час. При `ca_gag_common_chat_block "0"` он блокирует только общий текстовый чат, при `1` — оба текстовых чата.
 
 ![Игра показывает подтверждение ограничения с указанной администратором причиной](/media/gag-custom-reason.webp)
 
@@ -53,3 +55,5 @@ ca_gag_add_reason "Флуд" "abc" "10i"
 Сверяйте значения с [`CA_Gag.cfg`](https://github.com/ChatAdditions/ChatAdditions_AMXX/blob/1d864810cf136bca682e22288d9fba74e2b59264/cstrike/addons/amxmodx/configs/plugins/ChatAdditions/CA_Gag.cfg).
 
 [История: исходная страница вики](https://github.com/ChatAdditions/chatadditions.github.io/blob/master/archive/chatadditions-wiki/pages/%D0%9E%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5-CA-Gag.md).
+
+Расширенный интерфейс Pawn описан в [справке API CA Gag](/ru/reference/ca-gag-api/).
