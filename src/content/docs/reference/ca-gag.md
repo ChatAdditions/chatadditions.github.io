@@ -9,11 +9,13 @@ Type `/gag` in public or team chat. The aliases `!gag`, `.gag`, `?gag`, `gag`, a
 
 Manual syntax: `amx_gag [nickname | STEAM_ID | userID | IP] <reason> <time> <flags>`. For `amx_gag`, duration is in **minutes**. Flags: `a` is public text chat, `b` is team text chat, and `c` is voice chat.
 
+With the shipped `ca_gag_common_chat_block "1"`, flag `a` blocks **both** text chats. Set `ca_gag_common_chat_block "0"` if you want `a` to cover only public chat and `b` to cover team chat. [Upstream configuration](https://github.com/ChatAdditions/ChatAdditions_AMXX/blob/3fbafda4780530a1ea846aa338de909d976d3d1d/cstrike/addons/amxmodx/configs/plugins/ChatAdditions/CA_Gag.cfg#L74-L79).
+
 ```text
 amx_gag "Player" "Spam" "60" "ac"
 ```
 
-This restricts public text and voice chat for one hour.
+This restricts voice for one hour. It blocks only public text chat with `ca_gag_common_chat_block "0"`, or both text channels with `1`.
 
 ![In-game chat confirms a gag with a custom reason](/media/gag-custom-reason.webp)
 
@@ -53,3 +55,5 @@ Sounds are precached at map startup. Change the map after editing them.
 Compare defaults with [`CA_Gag.cfg`](https://github.com/ChatAdditions/ChatAdditions_AMXX/blob/1d864810cf136bca682e22288d9fba74e2b59264/cstrike/addons/amxmodx/configs/plugins/ChatAdditions/CA_Gag.cfg).
 
 [History: original wiki page](https://github.com/ChatAdditions/chatadditions.github.io/blob/master/archive/chatadditions-wiki/pages/%D0%9E%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5-CA-Gag.md).
+
+For plugin integrations, see the [CA Gag Pawn API](/reference/ca-gag-api/).
