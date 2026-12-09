@@ -1,6 +1,7 @@
 ---
 title: ChatAdditions
 description: Manage text and voice chat on a GoldSrc server with the ChatAdditions plugin suite for AMX Mod X.
+tableOfContents: false
 hero:
   tagline: Moderate text and voice chat on your server. Configure only the modules you need.
   image:
@@ -13,6 +14,19 @@ hero:
       link: https://github.com/ChatAdditions/ChatAdditions_AMXX/releases/latest
       variant: secondary
 ---
+
+## Documentation
+
+<div class="chat-section-grid">
+
+- [Tutorials](/tutorials/)
+- [How-to guides](/guides/)
+- [Reference](/reference/)
+- [Explanation](/concepts/)
+
+</div>
+
+New to the suite? Follow [Install and update](/install/) first, then [try your first chat restriction](/tutorials/first-gag/) on a test server.
 
 ## About
 
@@ -28,12 +42,6 @@ ChatAdditions is a modular AMX Mod X plugin suite for GoldSrc servers. It can se
 - Templates for restriction reasons, durations, and chat types in CA_Gag.
 - Multiple languages and storage choices. See the [module and storage overview](/configuration/).
 - No separate VoiceTranscoder or ReVoice requirement.
-
-## Documentation
-
-- [Tutorials](/tutorials/) · [How-to guides](/guides/) · [Reference](/reference/) · [Explanation](/concepts/)
-
-New to the suite? Follow [Install and update](/install/) first, then [try your first chat restriction](/tutorials/first-gag/) on a test server.
 
 ## Contributing
 
