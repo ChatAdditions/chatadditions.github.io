@@ -8,7 +8,7 @@ const isRussian = path.startsWith('/ru/');
 const english = isRussian ? path.slice('/ru'.length) : path;
 const home = english === '/';
 const primaryRoutes = new Set(['/', '/install/', '/configuration/']);
-const isPrimary = primaryRoutes.has(english) || /^\/(configuration|tutorials|reference|concepts)\//.test(english);
+const isPrimary = primaryRoutes.has(english) || /^\/(configuration|guides|tutorials|reference|concepts)\//.test(english);
 const canonical = new URL(path, host).href;
 const schema = {
   '@context': 'https://schema.org',

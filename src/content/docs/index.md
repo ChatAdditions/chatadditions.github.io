@@ -31,6 +31,8 @@ ChatAdditions is a modular AMX Mod X plugin suite for GoldSrc servers. It can se
 
 ## Documentation
 
+- [Tutorials](/tutorials/) · [How-to guides](/guides/) · [Reference](/reference/) · [Explanation](/concepts/)
+
 New to the suite? Follow [Install and update](/install/) first, then [try your first chat restriction](/tutorials/first-gag/) on a test server.
 
 ## Contributing
