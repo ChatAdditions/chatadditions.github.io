@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="260" viewBox="0 0 300 260" role="img">
+  <title>ChatAdditions chat bubbles</title>
+  <defs><linearGradient id="card" x2="1" y2="1"><stop stop-color="#51307c"/><stop offset="1" stop-color="#291743"/></linearGradient></defs>
+  <path d="M37 32h163a27 27 0 0 1 27 27v77a27 27 0 0 1-27 27H98L54 195v-32H37a27 27 0 0 1-27-27V59a27 27 0 0 1 27-27Z" fill="url(#card)" stroke="#ce9df8" stroke-width="2"/>
+  <path d="M136 119h127a24 24 0 0 1 24 24v54a24 24 0 0 1-24 24h-16v22l-35-22h-76a24 24 0 0 1-24-24v-54a24 24 0 0 1 24-24Z" fill="#61378a" stroke="#e8c4ff" stroke-width="2"/>
+  <path d="M42 96h15l8-13 9 23 10-28 9 18h15m45 58h87m-87 22h66" fill="none" stroke="#f4dfff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
