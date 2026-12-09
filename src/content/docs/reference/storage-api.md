@@ -7,7 +7,7 @@ The [public include](https://github.com/ChatAdditions/ChatAdditions_AMXX/blob/3f
 
 ## Natives
 
-```pawn
+```cpp
 native CA_Storage_Save(const name[], const authID[], const IP[], const reason[],
     const adminName[], const adminAuthID[], const adminIP[], const expireAt, const flags)
 native CA_Storage_Load(const authID[])
@@ -24,7 +24,7 @@ None of these natives returns a meaningful synchronous operation status. See the
 
 ## Forwards
 
-```pawn
+```cpp
 forward CA_Storage_Initialized()
 forward CA_Storage_Saved(const name[], const authID[], const IP[], const reason[],
     const adminName[], const adminAuthID[], const adminIP[],

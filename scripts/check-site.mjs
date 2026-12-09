@@ -71,6 +71,10 @@ for (const locale of ['', 'ru/']) {
   assert(read(locale + 'index.html').includes('href="/media/chatadditions-in-game.gif"'));
   assert(read(locale + 'tutorials/first-gag/index.html').includes('src="/media/gag-notifications.webp"'));
   assert(read(locale + 'reference/ca-gag/index.html').includes('src="/media/gag-custom-reason.webp"'));
+  for (const slug of ['core-api', 'ca-gag-api', 'storage-api']) {
+    const api = read(locale + 'reference/' + slug + '/index.html');
+    assert(api.includes('data-language="cpp"') && !api.includes('data-language="pawn"'), 'API code grammar: ' + locale + slug);
+  }
 }
 for (const image of ['chatadditions-in-game.gif', 'gag-menu.webp', 'gag-notifications.webp', 'gag-custom-reason.webp']) {
   assert(read('media/' + image).length > 100, 'missing local media: ' + image);
