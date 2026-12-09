@@ -1,6 +1,7 @@
 ---
 title: ChatAdditions
 description: Управление голосовым и текстовым чатом на сервере GoldSrc с помощью набора плагинов ChatAdditions для AMX Mod X.
+tableOfContents: false
 hero:
   tagline: Настройте модерацию голосового и текстового чата. Подключайте только нужные модули.
   image:
@@ -13,6 +14,19 @@ hero:
       link: https://github.com/ChatAdditions/ChatAdditions_AMXX/releases/latest
       variant: secondary
 ---
+
+## Документация
+
+<div class="chat-section-grid">
+
+- [Уроки](/ru/tutorials/)
+- [Руководства](/ru/guides/)
+- [Справочник](/ru/reference/)
+- [Объяснения](/ru/concepts/)
+
+</div>
+
+Начните с [установки](/ru/install/), а на тестовом сервере пройдите [первое ограничение чата](/ru/tutorials/first-gag/).
 
 ## О системе
 
@@ -28,12 +42,6 @@ ChatAdditions — набор плагинов AMX Mod X для серверов 
 - Шаблоны причин, длительности и типов ограничений в CA_Gag.
 - Несколько языков и вариантов хранения. См. [модули и настройку](/ru/configuration/).
 - VoiceTranscoder и ReVoice отдельно устанавливать не требуется.
-
-## Документация
-
-- [Уроки](/ru/tutorials/) · [Практические руководства](/ru/guides/) · [Справочник](/ru/reference/) · [Объяснения](/ru/concepts/)
-
-Начните с [установки](/ru/install/), а на тестовом сервере пройдите [первое ограничение чата](/ru/tutorials/first-gag/).
 
 ## Поддержка
 
