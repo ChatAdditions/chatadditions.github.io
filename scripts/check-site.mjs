@@ -60,7 +60,14 @@ assert(read('pagefind/pagefind.js').length > 100);
 assert(read('index.html').includes('data-disqus-id="/"'));
 assert(read('ru/index.html').includes('data-disqus-id="/ru-ru/"'));
 for (const locale of ['', 'ru/']) {
-  assert(read(locale + 'index.html').includes('src="/media/gag-menu.webp"'));
+  const home = read(locale + 'index.html');
+  assert(home.includes('class="chat-section-grid"'), 'homepage section grid: ' + locale);
+  assert(!home.includes('<mobile-starlight-toc'), 'no duplicate TOC on homepage: ' + locale);
+  for (const section of ['tutorials', 'guides', 'reference', 'concepts']) {
+    assert(home.includes('href="/' + locale + section + '/"'), 'homepage section link: ' + locale + section);
+  }
+  assert(read(locale + 'reference/gag-storage/index.html').includes('<mobile-starlight-toc'), 'article TOC retained: ' + locale);
+  assert(home.includes('src="/media/gag-menu.webp"'));
   assert(read(locale + 'index.html').includes('href="/media/chatadditions-in-game.gif"'));
   assert(read(locale + 'tutorials/first-gag/index.html').includes('src="/media/gag-notifications.webp"'));
   assert(read(locale + 'reference/ca-gag/index.html').includes('src="/media/gag-custom-reason.webp"'));
