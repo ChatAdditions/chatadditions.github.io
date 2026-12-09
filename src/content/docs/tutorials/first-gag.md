@@ -9,6 +9,8 @@ In this tutorial you will block public text chat for one minute, check that team
 
 You need [ChatAdditions installed](/install/), a private test server, and two game accounts: a senior CA Gag administrator and an ordinary non-immune player. Run `amxx plugins` in the server console and check that the core, CA Gag, and one storage plugin are running. Leave the default SQLite backend in place for this exercise.
 
+For this lesson, separate public and team text: set `ca_gag_common_chat_block "0"` in the test server’s [`CA_Gag.cfg`](https://github.com/ChatAdditions/ChatAdditions_AMXX/blob/3fbafda4780530a1ea846aa338de909d976d3d1d/cstrike/addons/amxmodx/configs/plugins/ChatAdditions/CA_Gag.cfg#L74-L79) and apply it with a map change. By default, the public-chat flag can also block team chat. Restore the original setting after the lesson.
+
 ## Apply a one-minute restriction
 
 1. Join with the ordinary account using the name `GagDemo`. Send a message in public and team chat and confirm that the administrator sees both. Put both accounts on the same team to test team chat.
