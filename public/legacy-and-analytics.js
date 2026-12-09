@@ -3,10 +3,10 @@
     const match = /^#\/(ru-ru(?:\/README\.md)?\/?|README\.md)?(?:\?(.*))?$/i.exec(location.hash);
     if (!match) return false;
     const russian = (match[1] || '').toLowerCase().startsWith('ru-ru');
-    const base = russian ? '/ru-ru/' : '/';
+    const base = russian ? '/ru/' : '/';
     const headings = russian
-      ? { 'о-системе': 'о-системе', требования: 'требования', установка: 'установка', обновление: 'обновление', загрузки: 'загрузки', возможности: 'возможности', wiki: 'wiki', 'поддержка-вклад': 'поддержка', контакты: 'контакты', поддержка: 'поддержка', лицензия: 'лицензия' }
-      : { about: 'about', requirements: 'requirements', installation: 'installation', updating: 'updating', downloads: 'downloads', features: 'features', wiki: 'wiki', contributing: 'contributing', credits: 'credits', support: 'support', license: 'license' };
+      ? { 'о-системе': 'о-системе', требования: 'требования', установка: 'установка', обновление: 'обновление', загрузки: 'загрузки', возможности: 'возможности', wiki: 'документация', 'поддержка-вклад': 'поддержка', контакты: 'контакты', поддержка: 'поддержка', лицензия: 'лицензия' }
+      : { about: 'about', requirements: 'requirements', installation: 'installation', updating: 'updating', downloads: 'downloads', features: 'features', wiki: 'documentation', contributing: 'contributing', credits: 'credits', support: 'support', license: 'license' };
     const id = (new URLSearchParams(match[2]).get('id') || '').toLowerCase();
     const installHeadings = new Set(['requirements', 'installation', 'updating', 'downloads', 'требования', 'установка', 'обновление', 'загрузки']);
     const path = installHeadings.has(id) ? base + 'install/' : base;
