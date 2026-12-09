@@ -20,7 +20,7 @@ hero:
 <div class="chat-section-grid">
 
 - [Уроки](/ru/tutorials/)
-- [Практические руководства](/ru/guides/)
+- [Руководства](/ru/guides/)
 - [Справочник](/ru/reference/)
 - [Объяснения](/ru/concepts/)
 
