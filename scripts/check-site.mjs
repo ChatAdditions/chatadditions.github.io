@@ -6,21 +6,35 @@ const read = file => readFileSync(new URL('../dist/' + file, import.meta.url), '
 const hostname = 'https://chatadditions.github.io';
 const pages = ['/', '/install/', '/configuration/', '/ru/', '/ru/install/', '/ru/configuration/'];
 const migrated = {
-  'configuration/modules': 'plugins-ChatAdditions.ini',
-  'configuration/core': 'ca_log_level',
-  'configuration/storage': 'ca_storage_dbname',
-  'reference/ca-gag': 'ca_gag_add_reason',
-  'tutorials/first-gag': 'GagDemo',
-  'concepts/chatadditions-layers': 'CA Mute',
+  'configuration/modules': ['plugins-ChatAdditions.ini', 'guides'],
+  'configuration/core': ['ca_log_level', 'guides'],
+  'configuration/storage': ['ca_storage_dbname', 'guides'],
+  'guides': ['diagnose-gag-storage', ''],
+  'guides/diagnose-gag-storage': ['amxx plugins', 'guides'],
+  'tutorials': ['verify-gag-persistence', ''],
+  'tutorials/first-gag': ['GagDemo', 'tutorials'],
+  'tutorials/verify-gag-persistence': ['SQLite', 'tutorials'],
+  'tutorials/compare-mute-and-gag': ['CA Mute', 'tutorials'],
+  'reference': ['storage-api', ''],
+  'reference/ca-gag': ['ca_gag_add_reason', 'reference'],
+  'reference/gag-storage': ['pgb_comms', 'reference'],
+  'reference/core-api': ['CA_SUPERCEDE', 'reference'],
+  'reference/ca-gag-api': ['ca_has_user_gag', 'reference'],
+  'reference/storage-api': ['CA_Storage_Loaded', 'reference'],
+  'concepts': ['gag-storage', ''],
+  'concepts/chatadditions-layers': ['CA Mute', 'concepts'],
+  'concepts/gag-storage': ['client_putinserver', 'concepts'],
+  'concepts/chat-policy': ['CA Mute', 'concepts'],
 };
 for (const locale of ['', '/ru']) {
-  for (const [slug, marker] of Object.entries(migrated)) {
+  for (const [slug, [marker, nav]] of Object.entries(migrated)) {
     const path = locale + '/' + slug + '/';
     pages.push(path);
-    assert(read(path.slice(1) + 'index.html').includes(marker), 'migrated article: ' + path);
+    assert(read(path.slice(1) + 'index.html').includes(marker), 'article: ' + path + ' expected ' + marker);
     assert(read('llms.txt').includes(hostname + path), 'llms.txt: ' + path);
-    assert(read('llms-full.txt').includes('Source: ' + hostname + path), 'llms-full.txt: ' + path);
-    assert(read(locale.slice(1) + (locale ? '/' : '') + 'configuration/index.html').includes('href="' + path + '"'), 'configuration link: ' + path);
+    assert(read('llms-full.txt').includes('Source: ' + hostname + path + '\n'), 'llms-full.txt: ' + path);
+    const navPath = locale + '/' + (nav ? nav + '/' : '');
+    assert(read(navPath.slice(1) + 'index.html').includes('href="' + path + '"'), 'section link: ' + path);
   }
 }
 for (const path of pages) {
@@ -69,4 +83,4 @@ for (const [hash, expected] of [['', ''], ['#/', '/'], ['#/ru-ru/', '/ru/'], ['#
   assert.equal(append, navigates ? 0 : 1);
   if (!navigates) assert(window.dataLayer.some(command => command[0] === 'config' && command[1] === 'G-4GF55J1PM7'));
 }
-console.log('Verified eighteen bilingual pages, canonical and language links, sitemap, Pagefind, legacy routes, analytics and Disqus wiring.');
+console.log('Verified ' + pages.length + ' canonical pages, four bilingual Diátaxis sections, locale links, sitemap, Pagefind, legacy routes, analytics, media and Disqus wiring.');
