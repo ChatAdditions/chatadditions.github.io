@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
@@ -37,6 +38,8 @@ for (const locale of ['', '/ru']) {
     assert(read(navPath.slice(1) + 'index.html').includes('href="' + path + '"'), 'section link: ' + path);
   }
 }
+const previewURLs = new Set();
+const previewDigests = new Set();
 for (const path of pages) {
   const html = read(path.slice(1) + 'index.html');
   assert.match(html, /name="description" content="[^"]+"/);
@@ -44,7 +47,31 @@ for (const path of pages) {
   assert(html.includes('hreflang="en"') && html.includes('hreflang="ru"'), 'locales: ' + path);
   assert(html.includes('application/ld+json'), 'structured data: ' + path);
   assert(html.includes('legacy-and-analytics.js'), 'analytics: ' + path);
+  const meta = (attr, key) => [...html.matchAll(/<meta (?:[^>]*? )?(property|name)="([^"]+)" content="([^"]*)"[^>]*>/g)]
+    .filter(([, kind, name]) => kind === attr && name === key)
+    .map(([, , , value]) => value);
+  const [img] = meta('property', 'og:image');
+  const preview = new URL(img);
+  assert(preview.origin === hostname && preview.pathname.startsWith('/og/') && preview.pathname.endsWith('.png'), 'local OG preview: ' + path);
+  assert.deepEqual(meta('property', 'og:image'), [img], 'one OG preview: ' + path);
+  assert.deepEqual(meta('name', 'twitter:image'), [img], 'matching Twitter preview: ' + path);
+  assert.deepEqual(meta('name', 'twitter:card'), ['summary_large_image'], 'Twitter card type: ' + path);
+  assert.deepEqual(meta('property', 'og:image:type'), ['image/png'], 'image MIME: ' + path);
+  assert.deepEqual(meta('property', 'og:image:width'), ['1200']);
+  assert.deepEqual(meta('property', 'og:image:height'), ['630']);
+  assert.deepEqual(meta('property', 'og:locale'), [path.startsWith('/ru/') ? 'ru' : 'en']);
+  assert(meta('property', 'og:image:alt')[0]?.includes('ChatAdditions'));
+  assert.deepEqual(meta('name', 'twitter:image:alt'), meta('property', 'og:image:alt'));
+  const png = readFileSync(new URL('../dist' + decodeURIComponent(preview.pathname), import.meta.url));
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'PNG signature: ' + path);
+  assert.equal(png.readUInt32BE(16), 1200, 'PNG width: ' + path);
+  assert.equal(png.readUInt32BE(20), 630, 'PNG height: ' + path);
+  previewURLs.add(img);
+  previewDigests.add(createHash('sha256').update(png).digest('hex'));
+
 }
+assert.equal(previewURLs.size, pages.length, 'unique social preview URLs');
+assert.equal(previewDigests.size, pages.length, 'unique social artwork');
 assert(read('robots.txt').includes('sitemap-index.xml'));
 for (const path of pages) assert(read('sitemap-0.xml').includes('<loc>' + hostname + path + '</loc>'));
 assert(read('llms.txt').includes('/ru/configuration/'));
@@ -94,4 +121,4 @@ for (const [hash, expected] of [['', ''], ['#/', '/'], ['#/ru-ru/', '/ru/'], ['#
   assert.equal(append, navigates ? 0 : 1);
   if (!navigates) assert(window.dataLayer.some(command => command[0] === 'config' && command[1] === 'G-4GF55J1PM7'));
 }
-console.log('Verified ' + pages.length + ' canonical pages, four bilingual Diátaxis sections, locale links, sitemap, Pagefind, legacy routes, analytics, media and Disqus wiring.');
+console.log('Verified ' + pages.length + ' canonical pages, four bilingual Diátaxis sections, locale links, sitemap, Pagefind, legacy routes, distinct social PNGs, analytics, media and Disqus wiring.');

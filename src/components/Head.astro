@@ -1,5 +1,6 @@
 ---
 import Default from '@astrojs/starlight/components/Head.astro';
+import { ogImagePath, OG_HEIGHT, OG_WIDTH } from '../lib/og-path';
 
 const host = 'https://chatadditions.github.io';
 const route = Astro.locals.starlightRoute;
@@ -7,8 +8,10 @@ const path = Astro.url.pathname;
 const isRussian = path.startsWith('/ru/');
 const english = isRussian ? path.slice('/ru'.length) : path;
 const home = english === '/';
-const primaryRoutes = new Set(['/', '/install/', '/configuration/']);
-const isPrimary = primaryRoutes.has(english) || /^\/(configuration|guides|tutorials|reference|concepts)\//.test(english);
+const id = route.entry.id;
+const isPrimary = !route.entry.data.draft && id !== '404' && !id.endsWith('/404');
+const socialImage = new URL(ogImagePath(id), host).href;
+const imageAlt = route.entry.data.title + ' · ChatAdditions';
 const canonical = new URL(path, host).href;
 const schema = {
   '@context': 'https://schema.org',
@@ -22,9 +25,13 @@ const schema = {
 ---
 <Default {...Astro.props}><slot /></Default>
 {isPrimary && <>
-  <meta property="og:image" content="https://chatadditions.github.io/chat-preview.png" />
-  <meta property="og:image:alt" content="ChatAdditions: voice and text chat moderation for AMX Mod X" />
-  <meta name="twitter:image" content="https://chatadditions.github.io/chat-preview.png" />
+  <meta property="og:image" content={socialImage} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content={String(OG_WIDTH)} />
+  <meta property="og:image:height" content={String(OG_HEIGHT)} />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta name="twitter:image" content={socialImage} />
+  <meta name="twitter:image:alt" content={imageAlt} />
   <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
 </>}
 <script is:inline src="/legacy-and-analytics.js"></script>
