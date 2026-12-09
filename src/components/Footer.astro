@@ -2,7 +2,7 @@
 import Default from '@astrojs/starlight/components/Footer.astro';
 
 const path = Astro.url.pathname;
-const isRussian = path === '/ru-ru/';
+const isRussian = path === '/ru/';
 const hasLegacyThread = path === '/' || isRussian;
 const title = isRussian ? 'Обсуждение' : 'Discussion';
 const trigger = isRussian ? 'Загрузить комментарии Disqus' : 'Load Disqus comments';

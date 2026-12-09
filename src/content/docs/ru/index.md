@@ -4,10 +4,10 @@ description: Управление голосовым и текстовым ча�
 hero:
   tagline: Настройте модерацию голосового и текстового чата. Подключайте только нужные модули.
   image:
-    file: ../../../assets/chat.svg
+    file: ../../../assets/chat-brand.png
   actions:
     - text: Установить ChatAdditions
-      link: /ru-ru/install/
+      link: /ru/install/
       icon: right-arrow
     - text: Скачать релиз
       link: https://github.com/ChatAdditions/ChatAdditions_AMXX/releases/latest
@@ -20,16 +20,18 @@ ChatAdditions — набор плагинов AMX Mod X для серверов 
 
 ## Возможности
 
-[Демонстрация плагина в игре](https://user-images.githubusercontent.com/18553678/125630814-d572260e-f64a-419b-8a61-6c30b788c188.gif).
+![Меню CA Gag в игре: выбран голосовой чат и время 1 час](/media/gag-menu.webp)
+
+[Открыть оригинальную игровую демонстрацию (GIF)](/media/chatadditions-in-game.gif).
 
 - Меню модерации, гибкие права и иммунитеты, настраиваемые журналы.
 - Шаблоны причин, длительности и типов ограничений в CA_Gag.
-- Несколько языков и вариантов хранения. См. [модули и настройку](/ru-ru/configuration/).
+- Несколько языков и вариантов хранения. См. [модули и настройку](/ru/configuration/).
 - VoiceTranscoder и ReVoice отдельно устанавливать не требуется.
 
-## Wiki
+## Документация
 
-Подробности есть в [вики проекта](https://github.com/ChatAdditions/ChatAdditions_AMXX/wiki). Начните с [установки](/ru-ru/install/), затем перейдите к [модулям и настройке](/ru-ru/configuration/).
+Начните с [установки](/ru/install/), а на тестовом сервере пройдите [первое ограничение чата](/ru/tutorials/first-gag/).
 
 ## Поддержка
 

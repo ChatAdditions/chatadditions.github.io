@@ -5,7 +5,7 @@ description: Choose the ChatAdditions modules and storage needed for your modera
 
 ## Choose the modules
 
-ChatAdditions consists of a core and optional modules. Use the load-order file bundled with your release as the starting point. Enable only the modules that fit your server. For the available plugin list and ordering, see [Configuring plugins](https://github.com/ChatAdditions/ChatAdditions_AMXX/wiki/Configuring-plugins).
+ChatAdditions consists of a core and optional modules. Use the load-order file bundled with your release as the starting point. Enable only the modules that fit your server. For the available plugin list and ordering, see [Module load order](/configuration/modules/).
 
 CA_Gag applies chat restrictions. Its templates can store preset reasons, punishment durations, and restriction types. Test a new policy with a non-admin account and separately with an account that should be immune.
 
@@ -19,4 +19,13 @@ The project lists storage integrations including SQLite, MySQL, CSBans, and Game
 - On a private test server, check that the intended channels are restricted and unrelated channels still work.
 - Check server logs if a module cannot start or connect to its storage.
 
-See the [project wiki](https://github.com/ChatAdditions/ChatAdditions_AMXX/wiki) for module reference and the [plugin repository](https://github.com/ChatAdditions/ChatAdditions_AMXX) for API source.
+## Next steps
+
+- [Try your first chat restriction](/tutorials/first-gag/)
+- [How the pieces fit together](/concepts/chatadditions-layers/)
+- [Module load order](/configuration/modules/)
+- [Core and logging](/configuration/core/)
+- [Choose a storage backend](/configuration/storage/)
+- [CA Gag commands and settings](/reference/ca-gag/)
+
+The [historical Wiki archive](https://github.com/ChatAdditions/chatadditions.github.io/tree/master/archive/chatadditions-wiki) preserves the original articles and their Git history.

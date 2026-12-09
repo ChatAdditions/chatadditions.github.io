@@ -27,4 +27,4 @@ description: Установите релиз на сервер Counter-Strike 1.
 - [Стабильные версии](https://github.com/ChatAdditions/ChatAdditions_AMXX/releases)
 - [Сборки CI](https://github.com/ChatAdditions/ChatAdditions_AMXX/actions/workflows/CI.yml)
 
-Далее: [Модули и настройка](/ru-ru/configuration/).
+Далее: [Модули и настройка](/ru/configuration/).
