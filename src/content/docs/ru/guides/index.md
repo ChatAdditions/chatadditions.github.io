@@ -11,3 +11,5 @@ description: Установка ChatAdditions, выбор модулей, нас
 - [Настройте журналы](/ru/configuration/core/)
 - [Выберите, настройте или перенесите хранилище](/ru/configuration/storage/)
 - [Найдите причину проблем с хранилищем](/ru/guides/diagnose-gag-storage/)
+
+- [Настройте AntiFlood для текстового чата](/ru/guides/tune-antiflood/)
