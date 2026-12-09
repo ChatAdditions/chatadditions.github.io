@@ -1,0 +1,12 @@
+{
+  "name": "chatadditions-documentation",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "dev": "astro dev", "build": "astro build", "check": "node scripts/check-site.mjs" },
+  "dependencies": {
+    "astro": "7.3.6",
+    "@astrojs/starlight": "0.43.2",
+    "@astrojs/sitemap": "3.7.6"
+  }
+}

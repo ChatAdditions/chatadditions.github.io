@@ -1,0 +1,30 @@
+---
+import Default from '@astrojs/starlight/components/Head.astro';
+
+const host = 'https://chatadditions.github.io';
+const route = Astro.locals.starlightRoute;
+const path = Astro.url.pathname;
+const isRussian = path.startsWith('/ru-ru/');
+const english = isRussian ? path.slice('/ru-ru'.length) : path;
+const home = english === '/';
+const primaryRoutes = new Set(['/', '/install/', '/configuration/']);
+const isPrimary = primaryRoutes.has(english);
+const canonical = new URL(path, host).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': home ? 'WebSite' : 'TechArticle',
+  name: route.entry.data.title,
+  description: route.entry.data.description,
+  inLanguage: isRussian ? 'ru' : 'en',
+  url: canonical,
+  publisher: { '@type': 'Organization', name: 'ChatAdditions', url: host },
+};
+---
+<Default {...Astro.props}><slot /></Default>
+{isPrimary && <>
+  <meta property="og:image" content="https://chatadditions.github.io/chat-preview.png" />
+  <meta property="og:image:alt" content="ChatAdditions: voice and text chat moderation for AMX Mod X" />
+  <meta name="twitter:image" content="https://chatadditions.github.io/chat-preview.png" />
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+</>}
+<script is:inline src="/legacy-and-analytics.js"></script>
