@@ -10,3 +10,4 @@ These pages are for looking up exact names and behavior. The API pages document 
 - [Core Pawn API](/reference/core-api/)
 - [CA Gag Pawn API](/reference/ca-gag-api/)
 - [Storage Pawn API](/reference/storage-api/)
+- [DeathMute ConVars and voice rules](/reference/deathmute/)
