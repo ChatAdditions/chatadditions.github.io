@@ -18,3 +18,5 @@ A plugin can stop a chat command while another chat manager has not yet handled 
 Scope answers which message gets blocked. [Storage](/concepts/gag-storage/) solves a different problem: whether a still-active restriction can be recovered when the player signs in again with the same authentication ID. If the restriction works until the reconnect, check persistence before rearranging chat managers.
 
 See the [mute-versus-gag exercise](/tutorials/compare-mute-and-gag/) and the [CA Gag reference](/reference/ca-gag/).
+
+For a voice rule that depends on when the speaker died, see [Configure and test DeathMute](/guides/configure-deathmute/).
