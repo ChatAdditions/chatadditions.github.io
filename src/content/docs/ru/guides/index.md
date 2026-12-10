@@ -13,3 +13,4 @@ description: Установка ChatAdditions, выбор модулей, нас
 - [Найдите причину проблем с хранилищем](/ru/guides/diagnose-gag-storage/)
 
 - [Настройте AntiFlood для текстового чата](/ru/guides/tune-antiflood/)
+- [Настройте и проверьте DeathMute](/ru/guides/configure-deathmute/)
