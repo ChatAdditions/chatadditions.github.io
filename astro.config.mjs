@@ -34,11 +34,13 @@ export default defineConfig({
           { label: 'Module load order', translations: { ru: 'Порядок загрузки модулей' }, slug: 'configuration/modules' },
           { label: 'Core and logging', translations: { ru: 'Ядро и журналы' }, slug: 'configuration/core' },
           { label: 'Storage', translations: { ru: 'Хранилище' }, slug: 'configuration/storage' },
+          { label: 'Configure and test DeathMute', translations: { ru: 'Настройка DeathMute' }, slug: 'guides/configure-deathmute' },
           { label: 'Diagnose gag storage', translations: { ru: 'Диагностика хранилища' }, slug: 'guides/diagnose-gag-storage' },
         ] },
         { label: 'Reference', translations: { ru: 'Справочник' }, items: [
           { label: 'Reference overview', translations: { ru: 'Весь справочник' }, slug: 'reference' },
           { label: 'CA Gag', translations: { ru: 'CA Gag' }, slug: 'reference/ca-gag' },
+          { label: 'DeathMute settings', translations: { ru: 'Параметры DeathMute' }, slug: 'reference/deathmute' },
           { label: 'Gag storage', translations: { ru: 'Хранилища гагов' }, slug: 'reference/gag-storage' },
           { label: 'Core API', translations: { ru: 'API ядра' }, slug: 'reference/core-api' },
           { label: 'CA Gag API', translations: { ru: 'API CA Gag' }, slug: 'reference/ca-gag-api' },
