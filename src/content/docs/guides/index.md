@@ -13,3 +13,4 @@ Use these guides to solve a specific administration problem. Each starts from a 
 - [Diagnose storage problems](/guides/diagnose-gag-storage/)
 
 - [Tune AntiFlood for text chat](/guides/tune-antiflood/)
+- [Configure and test DeathMute](/guides/configure-deathmute/)
