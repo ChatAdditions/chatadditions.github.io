@@ -10,3 +10,4 @@ description: Команды модерации, адаптеры хранили�
 - [Pawn API ядра](/ru/reference/core-api/)
 - [Pawn API CA Gag](/ru/reference/ca-gag-api/)
 - [Pawn API хранилища](/ru/reference/storage-api/)
+- [Настройки DeathMute и правила передачи голоса](/ru/reference/deathmute/)
