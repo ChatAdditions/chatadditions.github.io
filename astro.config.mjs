@@ -51,6 +51,7 @@ export default defineConfig({
           { label: 'How ChatAdditions fits together', translations: { ru: 'Из чего состоит ChatAdditions' }, slug: 'concepts/chatadditions-layers' },
           { label: 'How gag storage works', translations: { ru: 'Как работает хранилище гагов' }, slug: 'concepts/gag-storage' },
           { label: 'Chat policy timing and scope', translations: { ru: 'Порядок и область правил чата' }, slug: 'concepts/chat-policy' },
+          { label: 'How personal mute preferences persist', translations: { ru: 'Как сохраняется личный мут' }, slug: 'concepts/personal-mute-persistence' },
         ] },
       ],
     }),
