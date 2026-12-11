@@ -60,7 +60,6 @@ export default defineConfig({
           { label: "Client voice blocks are not server gags", translations: { ru: "Почему блокировка голоса в клиенте не равна серверному гагу" }, slug: 'concepts/voice-blocks-and-gags' },
           { label: 'How ChatAdditions fits together', translations: { ru: 'Из чего состоит ChatAdditions' }, slug: 'concepts/chatadditions-layers' },
           { label: 'How gag storage works', translations: { ru: 'Как работает хранилище гагов' }, slug: 'concepts/gag-storage' },
-          { label: 'Why CA Gag storage queues requests at startup', translations: { ru: 'Зачем CA Gag очереди при запуске хранилища' }, slug: 'concepts/gag-storage-startup-queues' },
           { label: 'Chat policy timing and scope', translations: { ru: 'Порядок и область правил чата' }, slug: 'concepts/chat-policy' },
           { label: 'How personal mute preferences persist', translations: { ru: 'Как сохраняется личный мут' }, slug: 'concepts/personal-mute-persistence' },
         ] },

@@ -7,7 +7,6 @@ const read = file => readFileSync(new URL('../dist/' + file, import.meta.url), '
 const hostname = 'https://chatadditions.github.io';
 const pages = ['/', '/install/', '/configuration/', '/ru/', '/ru/install/', '/ru/configuration/'];
 const migrated = {
-  'concepts/gag-storage-startup-queues': ['g_queueLoad', 'concepts'],
   'guides/configure-rank-restrictions': ['ca_rankrestrictions_type_kills', 'guides'],
   'guides/enable-ungag-requests': ['ca_requestungag_delay', 'guides'],
   'reference/votegag': ['CHECK_VOTE_TIME', 'reference'],
@@ -50,11 +49,6 @@ for (const locale of ['', '/ru']) {
     assert(read('llms-full.txt').includes('Source: ' + hostname + path + '\n'), 'llms-full.txt: ' + path);
     const navPath = locale + '/' + (nav ? nav + '/' : '');
     assert(read(navPath.slice(1) + 'index.html').includes('href="' + path + '"'), 'section link: ' + path);
-  }
-}
-for (const locale of ['', 'ru/']) {
-  for (const source of ['gag-storage', 'personal-mute-persistence']) {
-    assert(read(locale + 'concepts/' + source + '/index.html').includes('href="/' + locale + 'concepts/gag-storage-startup-queues/"'), 'startup queues cross-link: ' + locale + source);
   }
 }
 const previewURLs = new Set();
