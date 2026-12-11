@@ -7,6 +7,16 @@ const read = file => readFileSync(new URL('../dist/' + file, import.meta.url), '
 const hostname = 'https://chatadditions.github.io';
 const pages = ['/', '/install/', '/configuration/', '/ru/', '/ru/install/', '/ru/configuration/'];
 const migrated = {
+  'guides/configure-rank-restrictions': ['ca_rankrestrictions_type_kills', 'guides'],
+  'guides/enable-ungag-requests': ['ca_requestungag_delay', 'guides'],
+  'reference/votegag': ['CHECK_VOTE_TIME', 'reference'],
+  'guides/allow-a-chat-command-during-gag': ['ca_gag_add_chat_whitelist_cmd', 'guides'],
+  'tutorials/first-gag-menu-template': ['Mic check', 'tutorials'],
+  'guides/separate-gag-moderator-access': ['ca_gag_remove_only_own_gag', 'guides'],
+  'reference/gag-duration-syntax': ['1h30i', 'reference'],
+  'reference/personal-mute-menu': ['ca_mute_use_delay', 'reference'],
+  'guides/configure-update-notifications': ['ca_update_notify', 'guides'],
+  'concepts/voice-blocks-and-gags': ['CA_PlayerHasBlockedPlayer', 'concepts'],
   'configuration/modules': ['plugins-ChatAdditions.ini', 'guides'],
   'configuration/core': ['ca_log_level', 'guides'],
   'configuration/storage': ['ca_storage_dbname', 'guides'],
