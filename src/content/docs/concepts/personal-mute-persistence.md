@@ -5,8 +5,6 @@ description: Understand what CA Mute changes in voice routing, what its separate
 
 CA Mute is a player-controlled voice preference, not an administrative gag. The menu exposes two different operations. Persistence preserves the choice across connections; it does not change who the choice affects.
 
-See [why CA Gag storage queues requests at startup](/concepts/gag-storage-startup-queues/) for the explicit buffers in the MySQL adapters.
-
 ## One player versus everyone
 
 | A chooses | A hears B | B hears A | What changes for B and C |
@@ -18,7 +16,7 @@ See [why CA Gag storage queues requests at startup](/concepts/gag-storage-startu
 
 ## Memory and SQLite serve different roles
 
-The active rules use player slots and take effect as soon as the menu action updates memory. Disconnect clears that player's own rules and references to their slot in other players' rules. With `ca_mute_use_storage` enabled (the default), CA Mute submits threaded SQLite writes keyed by authentication ID. The local database and table are both named `ca_players_mute`. An individual row records the player who made the choice and the target's ID; mute everyone uses a special target value. This is separate from the [CA Gag storage adapters](/concepts/gag-storage/). Switching gag backends does not migrate personal mutes. [Storage code][storage]
+The active rules use player slots and take effect as soon as the menu action updates memory. Disconnect clears that player's own rules and references to their slot in other players' rules. With `ca_mute_use_storage` enabled (the default), CA Mute queues SQLite writes keyed by authentication ID. The local database and table are both named `ca_players_mute`. An individual row records the player who made the choice and the target's ID; mute everyone uses a special target value. This is separate from the [CA Gag storage adapters](/concepts/gag-storage/). Switching gag backends does not migrate personal mutes. [Storage code][storage]
 
 When a player rejoins, the asynchronous lookup requests rows where they are either the owner or the target. For example, if A muted B and only B reconnects, B's join can restore A's preference once the lookup completes and the participants are present. Slot reuse alone does not restore anything. [Reconnect lookup and callback][restore]
 
