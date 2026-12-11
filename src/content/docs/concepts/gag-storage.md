@@ -5,6 +5,8 @@ description: Understand the difference between enforcing a chat restriction and 
 
 CA Gag enforces restrictions in the running game. The storage adapter lets it find the restriction again when a player authenticates after reconnecting or a map change. The adapter does not intercept chat. CA Mute stores personal listener preferences in its own SQLite database. Changing the gag database does not transfer those per-listener preferences.
 
+See [why CA Gag storage queues requests at startup](/concepts/gag-storage-startup-queues/) for the explicit buffers in the MySQL adapters.
+
 ## From authentication to enforcement
 
 1. CA Gag reads the player's authentication ID in `client_putinserver` and calls `CA_Storage_Load`.
