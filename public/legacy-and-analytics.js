@@ -35,4 +35,14 @@
   tag.async = true;
   tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-4GF55J1PM7';
   document.head.append(tag);
+  // Page views only; keep session replay and form capture disabled.
+  if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') return;
+  const metrikaId = 115055913;
+  window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+  window.ym.l = Date.now();
+  const metrika = document.createElement('script');
+  metrika.async = true;
+  metrika.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + metrikaId;
+  document.head.append(metrika);
+  window.ym(metrikaId, 'init', { ssr: true, url: location.origin + location.pathname });
 })();

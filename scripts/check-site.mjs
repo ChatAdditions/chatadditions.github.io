@@ -124,14 +124,17 @@ for (const [hash, expected] of [['', ''], ['#/', '/'], ['#/ru-ru/', '/ru/'], ['#
   let target = '', append = 0;
   const window = {};
   runInNewContext(script, {
-    URL, URLSearchParams, window, addEventListener() {},
+    URL, URLSearchParams, window, navigator: {}, addEventListener() {},
     document: { createElement: () => ({}), head: { append: () => append++ } },
     history: { replaceState: (_state, _title, next) => { target = next; } },
     location: { hash, host: 'chatadditions.github.io', hostname: 'chatadditions.github.io', origin: hostname, pathname: '/', search: '', replace: next => { target = next; } },
   });
   assert.equal(target, expected && hostname + expected);
   const navigates = expected.startsWith('/install/') || expected.startsWith('/ru/');
-  assert.equal(append, navigates ? 0 : 1);
-  if (!navigates) assert(window.dataLayer.some(command => command[0] === 'config' && command[1] === 'G-4GF55J1PM7'));
+  assert.equal(append, navigates ? 0 : 2);
+  if (!navigates) {
+    assert(window.dataLayer.some(command => command[0] === 'config' && command[1] === 'G-4GF55J1PM7'));
+    assert(window.ym.a.some(command => command[0] === 115055913 && command[1] === 'init' && command[2].url === hostname + '/' && !command[2].webvisor));
+  }
 }
 console.log('Verified ' + pages.length + ' canonical pages, four bilingual Diátaxis sections, locale links, sitemap, Pagefind, legacy routes, distinct social PNGs, analytics, media and Disqus wiring.');
