@@ -9,10 +9,36 @@ const trigger = isRussian ? 'Загрузить комментарии Disqus' :
 const identifier = isRussian ? '/ru-ru/' : '/';
 ---
 <Default {...Astro.props}><slot /></Default>
-{hasLegacyThread && <section class="chat-discussion" aria-label={title}>
+{hasLegacyThread && <section class="chat-discussion ym-hide-content" aria-label={title}>
   <button type="button" data-disqus-id={identifier}>{trigger}</button>
   <div id="disqus_thread"></div>
 </section>}
+<div class="chat-replay-settings">
+  <label>
+    <input type="checkbox" class="ym-disable-keys" data-session-replay disabled aria-describedby="chat-replay-details" />
+    {path.startsWith('/ru/') ? 'Разрешить запись действий на сайте' : 'Allow session replay'}
+  </label>
+  <span id="chat-replay-details">
+    {path.startsWith('/ru/')
+      ? 'Яндекс Метрика может записывать клики, прокрутку и действия с формами. Введённый текст и обсуждения скрыты. Настройку можно изменить в любой момент.'
+      : 'Yandex Metrica may record clicks, scrolling and interactions with forms. Typed text and discussions are hidden. You can change this anytime.'}
+  </span>
+</div>
+<style>
+  .chat-replay-settings {
+    display: grid;
+    gap: .25rem;
+    margin-block: 1.25rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .chat-replay-settings label {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    color: var(--sl-color-text);
+  }
+</style>
 <script is:inline>
   document.querySelector('[data-disqus-id]')?.addEventListener('click', (event) => {
     const button = event.currentTarget;
