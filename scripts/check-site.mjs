@@ -125,7 +125,7 @@ for (const [hash, expected] of [['', ''], ['#/', '/'], ['#/ru-ru/', '/ru/'], ['#
   const window = {};
   runInNewContext(script, {
     URL, URLSearchParams, window, navigator: {}, addEventListener() {},
-    document: { createElement: () => ({}), head: { append: () => append++ } },
+    document: { readyState: 'loading', createElement: () => ({}), head: { append: () => append++ } },
     history: { replaceState: (_state, _title, next) => { target = next; } },
     location: { hash, host: 'chatadditions.github.io', hostname: 'chatadditions.github.io', origin: hostname, pathname: '/', search: '', replace: next => { target = next; } },
   });
@@ -134,7 +134,68 @@ for (const [hash, expected] of [['', ''], ['#/', '/'], ['#/ru-ru/', '/ru/'], ['#
   assert.equal(append, navigates ? 0 : 2);
   if (!navigates) {
     assert(window.dataLayer.some(command => command[0] === 'config' && command[1] === 'G-4GF55J1PM7'));
-    assert(window.ym.a.some(command => command[0] === 115055913 && command[1] === 'init' && command[2].url === hostname + '/' && !command[2].webvisor));
+    assert(window.ym.a.some(command => command[0] === 115055913 && command[1] === 'init' && command[2].url === hostname + '/' && command[2].webvisor === false));
   }
+}
+for (const path of ['index.html', 'ru/install/index.html']) {
+  assert(read(path).includes('data-session-replay'), 'replay preference: ' + path);
+}
+assert.match(read('index.html'), /class="chat-discussion ym-hide-content/);
+
+function replayScenario({ consent, navigator = {}, search = '' } = {}) {
+  const events = {};
+  const actions = [];
+  const scripts = [];
+  const input = { classList: { add: name => actions.push(name) } };
+  const button = {
+    disabled: true, checked: false,
+    addEventListener(name, callback) { events[name] = callback; },
+  };
+  const window = {};
+  runInNewContext(script, {
+    URL, URLSearchParams, window, navigator,
+    addEventListener(name, callback) { events[name] = callback; },
+    document: {
+      readyState: 'loading',
+      querySelector: () => button,
+      body: { querySelectorAll: selector => selector.startsWith('input,') ? [input] : [] },
+      createElement: () => ({}),
+      head: { append: script => { scripts.push(script.src); actions.push(script.src); } },
+    },
+    location: {
+      hash: '', hostname: 'chatadditions.github.io', origin: hostname, pathname: '/ru/install/', search,
+      reload() { actions.push('reload'); },
+    },
+    MutationObserver: class { observe() { actions.push('observe'); } },
+    localStorage: {
+      getItem: () => consent,
+      setItem(key, value) { actions.push(key + '=' + value); },
+      removeItem(key) { actions.push('removed ' + key); },
+    },
+  });
+  events.DOMContentLoaded();
+  return { button, events, scripts, actions, tracking: window.ym?.a?.[0]?.[2] };
+}
+const noConsent = replayScenario();
+assert.equal(noConsent.tracking.webvisor, false);
+noConsent.button.checked = true;
+noConsent.events.change();
+assert.deepEqual(noConsent.actions.slice(-2), ['chatadditions-session-replay=yes', 'reload']);
+const optedIn = replayScenario({ consent: 'yes' });
+assert.equal(optedIn.button.checked, true);
+assert.equal(optedIn.tracking.webvisor, true);
+assert.equal(optedIn.tracking.url, hostname + '/ru/install/');
+assert.deepEqual(optedIn.actions.slice(-3), ['ym-disable-keys', 'observe', 'https://mc.yandex.ru/metrika/tag.js?id=115055913']);
+optedIn.button.checked = false;
+optedIn.events.change();
+assert.deepEqual(optedIn.actions.slice(-2), ['removed chatadditions-session-replay', 'reload']);
+const queryPage = replayScenario({ consent: 'yes', search: '?private=example' });
+assert.equal(queryPage.tracking.webvisor, false);
+assert.equal(queryPage.tracking.url, hostname + '/ru/install/');
+for (const navigator of [{ globalPrivacyControl: true }, { doNotTrack: '1' }]) {
+  const optedOut = replayScenario({ consent: 'yes', navigator });
+  assert.equal(optedOut.tracking, undefined);
+  assert.equal(optedOut.button.disabled, true);
+  assert.equal(optedOut.scripts.length, 1, 'existing GA retained');
 }
 console.log('Verified ' + pages.length + ' canonical pages, four bilingual Diátaxis sections, locale links, sitemap, Pagefind, legacy routes, distinct social PNGs, analytics, media and Disqus wiring.');

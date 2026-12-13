@@ -35,14 +35,64 @@
   tag.async = true;
   tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-4GF55J1PM7';
   document.head.append(tag);
-  // Page views only; keep session replay and form capture disabled.
-  if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') return;
   const metrikaId = 115055913;
-  window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
-  window.ym.l = Date.now();
-  const metrika = document.createElement('script');
-  metrika.async = true;
-  metrika.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + metrikaId;
-  document.head.append(metrika);
-  window.ym(metrikaId, 'init', { ssr: true, url: location.origin + location.pathname });
+  const preferenceKey = 'chatadditions-session-replay';
+  const analyticsBlocked = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+
+  function startMetrika(webvisor) {
+    window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+    window.ym.l = Date.now();
+    const metrika = document.createElement('script');
+    metrika.async = true;
+    metrika.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + metrikaId;
+    document.head.append(metrika);
+    window.ym(metrikaId, 'init', { ssr: true, url: location.origin + location.pathname, webvisor });
+  }
+
+  function protectReplayContent() {
+    // Keep form interactions measurable without recording what people type.
+    const hide = 'site-search, starlight-search, [data-pagefind-ui], .chat-discussion, [contenteditable]';
+    const mask = 'input, textarea, select';
+    const protect = (node) => {
+      if (node.matches?.(hide)) node.classList.add('ym-hide-content');
+      if (node.matches?.(mask)) node.classList.add('ym-disable-keys');
+      node.querySelectorAll(hide).forEach(element => element.classList.add('ym-hide-content'));
+      node.querySelectorAll(mask).forEach(element => element.classList.add('ym-disable-keys'));
+    };
+    protect(document.body);
+    // Register before the vendor tag so later-added inputs are masked too.
+    new MutationObserver(records => records.forEach(record => {
+      record.addedNodes.forEach(node => { if (node.nodeType === 1) protect(node); });
+    })).observe(document.body, { childList: true, subtree: true });
+  }
+
+  let consent = false;
+  try { consent = localStorage.getItem(preferenceKey) === 'yes'; } catch { /* No storage, no replay. */ }
+  const replay = !analyticsBlocked && consent && !location.search && !location.hash;
+  const afterDOM = () => {
+    const control = document.querySelector('[data-session-replay]');
+    if (control && !analyticsBlocked) {
+      control.checked = consent;
+      control.disabled = false;
+      control.addEventListener('change', () => {
+        try {
+          if (control.checked) localStorage.setItem(preferenceKey, 'yes');
+          else localStorage.removeItem(preferenceKey);
+        } catch {
+          control.checked = consent;
+          control.disabled = true;
+          return;
+        }
+        location.reload();
+      });
+    }
+    if (replay) {
+      protectReplayContent();
+      startMetrika(true);
+    }
+  };
+
+  if (!analyticsBlocked && !replay) startMetrika(false);
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', afterDOM, { once: true });
+  else afterDOM();
 })();
